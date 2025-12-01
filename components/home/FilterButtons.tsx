@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { FaChevronDown } from 'react-icons/fa'
 import type { SearchFilters } from '@/types'
 
@@ -41,31 +41,75 @@ export default function FilterButtons({
   const [showDistanceMenu, setShowDistanceMenu] = useState(false)
   const [showExtrasMenu, setShowExtrasMenu] = useState(false)
 
+  const categoryRef = useRef<HTMLDivElement>(null)
+  const ratingRef = useRef<HTMLDivElement>(null)
+  const distanceRef = useRef<HTMLDivElement>(null)
+  const extrasRef = useRef<HTMLDivElement>(null)
+
   const categories = ['Pastas', 'Hamburguesas', 'Cafés', 'Bodegón', 'Empanadas', 'Pizza', 'Asado']
   const ratings = [4.5, 4.0, 3.5, 3.0]
   const distances = [1, 3, 5, 10]
 
+  // Cerrar menús al hacer click fuera
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (categoryRef.current && !categoryRef.current.contains(event.target as Node)) {
+        setShowCategoryMenu(false)
+      }
+      if (ratingRef.current && !ratingRef.current.contains(event.target as Node)) {
+        setShowRatingMenu(false)
+      }
+      if (distanceRef.current && !distanceRef.current.contains(event.target as Node)) {
+        setShowDistanceMenu(false)
+      }
+      if (extrasRef.current && !extrasRef.current.contains(event.target as Node)) {
+        setShowExtrasMenu(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
   return (
     <div className="flex gap-2 mb-4 overflow-x-auto scrollbar-hide">
       {/* Category filter */}
-      <div className="relative flex-shrink-0">
+      <div ref={categoryRef} className="relative flex-shrink-0 z-50">
         <button
-          onClick={() => setShowCategoryMenu(!showCategoryMenu)}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            setShowCategoryMenu(!showCategoryMenu)
+          }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
-          <span>Categoría</span>
-          <FaChevronDown className="text-xs" />
+          <span>{filters.category || 'Categoría'}</span>
+          <FaChevronDown className={`text-xs transition-transform ${showCategoryMenu ? 'rotate-180' : ''}`} />
         </button>
         {showCategoryMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-lg z-10 min-w-[200px]">
+          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[200px] max-h-[300px] overflow-y-auto">
+            <button
+              type="button"
+              onClick={() => {
+                onFiltersChange({ ...filters, category: undefined })
+                setShowCategoryMenu(false)
+              }}
+              className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+            >
+              Todas las categorías
+            </button>
             {categories.map((category) => (
               <button
                 key={category}
-                onClick={() => {
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
                   onFiltersChange({ ...filters, category })
                   setShowCategoryMenu(false)
                 }}
-                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text"
+                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
               >
                 {category}
               </button>
@@ -75,24 +119,40 @@ export default function FilterButtons({
       </div>
 
       {/* Rating filter */}
-      <div className="relative flex-shrink-0">
+      <div ref={ratingRef} className="relative flex-shrink-0 z-50">
         <button
-          onClick={() => setShowRatingMenu(!showRatingMenu)}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            setShowRatingMenu(!showRatingMenu)
+          }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
           <span>Puntaje</span>
-          <FaChevronDown className="text-xs" />
+          <FaChevronDown className={`text-xs transition-transform ${showRatingMenu ? 'rotate-180' : ''}`} />
         </button>
         {showRatingMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-lg z-10 min-w-[150px]">
+          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[150px]">
+            <button
+              type="button"
+              onClick={() => {
+                onFiltersChange({ ...filters, minRating: undefined })
+                setShowRatingMenu(false)
+              }}
+              className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+            >
+              Todos los puntajes
+            </button>
             {ratings.map((rating) => (
               <button
                 key={rating}
-                onClick={() => {
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
                   onFiltersChange({ ...filters, minRating: rating })
                   setShowRatingMenu(false)
                 }}
-                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text"
+                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
               >
                 {rating}+ ⭐
               </button>
@@ -102,24 +162,40 @@ export default function FilterButtons({
       </div>
 
       {/* Distance filter */}
-      <div className="relative flex-shrink-0">
+      <div ref={distanceRef} className="relative flex-shrink-0 z-50">
         <button
-          onClick={() => setShowDistanceMenu(!showDistanceMenu)}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            setShowDistanceMenu(!showDistanceMenu)
+          }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
           <span>Distancia</span>
-          <FaChevronDown className="text-xs" />
+          <FaChevronDown className={`text-xs transition-transform ${showDistanceMenu ? 'rotate-180' : ''}`} />
         </button>
         {showDistanceMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-lg z-10 min-w-[150px]">
+          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[150px]">
+            <button
+              type="button"
+              onClick={() => {
+                onFiltersChange({ ...filters, maxDistance: undefined })
+                setShowDistanceMenu(false)
+              }}
+              className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+            >
+              Todas las distancias
+            </button>
             {distances.map((distance) => (
               <button
                 key={distance}
-                onClick={() => {
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
                   onFiltersChange({ ...filters, maxDistance: distance })
                   setShowDistanceMenu(false)
                 }}
-                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text"
+                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
               >
                 {distance} km
               </button>
@@ -129,25 +205,31 @@ export default function FilterButtons({
       </div>
 
       {/* Extras filter */}
-      <div className="relative flex-shrink-0">
+      <div ref={extrasRef} className="relative flex-shrink-0 z-50">
         <button
-          onClick={() => setShowExtrasMenu(!showExtrasMenu)}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            setShowExtrasMenu(!showExtrasMenu)
+          }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
           <span>Extras</span>
-          <FaChevronDown className="text-xs" />
+          <FaChevronDown className={`text-xs transition-transform ${showExtrasMenu ? 'rotate-180' : ''}`} />
         </button>
         {showExtrasMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-lg z-10 min-w-[200px]">
+          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[200px] max-h-[300px] overflow-y-auto">
             {Object.entries(filters.extras).map(([key, value]) => (
               <label
                 key={key}
                 className="flex items-center gap-2 px-4 py-2 hover:bg-background-lighter cursor-pointer"
+                onClick={(e) => e.stopPropagation()}
               >
                 <input
                   type="checkbox"
                   checked={value}
                   onChange={(e) => {
+                    e.stopPropagation()
                     onFiltersChange({
                       ...filters,
                       extras: { ...filters.extras, [key]: e.target.checked },
@@ -155,7 +237,7 @@ export default function FilterButtons({
                   }}
                   className="rounded"
                 />
-                <span className="text-text text-sm capitalize">
+                <span className="text-text text-sm">
                   {key === 'petFriendly' && 'Pet Friendly'}
                   {key === 'celiacFriendly' && 'Celiaco'}
                   {key === 'veganFriendly' && 'Vegano'}
