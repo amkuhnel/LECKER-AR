@@ -99,7 +99,7 @@ export default function NotificacionesPage(): JSX.Element {
   }
 
   if (!user) {
-    return null
+    return <></>
   }
 
   const unreadCount = notifications.filter((n) => !n.isRead).length

@@ -77,7 +77,7 @@ export default function ConfiguracionPage(): JSX.Element {
   }
 
   if (!user) {
-    return null
+    return <></>
   }
 
   return (

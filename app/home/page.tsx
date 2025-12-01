@@ -143,7 +143,7 @@ export default function HomePage(): JSX.Element {
 
   // Redirect to login if not authenticated
   if (!user) {
-    return null
+    return <></>
   }
 
   if (!location) {

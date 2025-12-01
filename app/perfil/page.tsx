@@ -90,7 +90,7 @@ export default function PerfilPage(): JSX.Element {
   }
 
   if (!user) {
-    return null
+    return <></>
   }
 
   const mainCategories = user.mainCategories.map((category) => ({

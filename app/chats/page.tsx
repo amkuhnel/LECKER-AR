@@ -130,7 +130,7 @@ export default function ChatsPage(): JSX.Element {
   }
 
   if (!user) {
-    return null
+    return <></>
   }
 
   // If chat is selected, show chat view
