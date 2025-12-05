@@ -252,3 +252,5 @@ npm start
 
 Si todo funciona localmente, debería funcionar en Vercel.
 
+
+

@@ -67,21 +67,28 @@ export default function FilterButtons({
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside)
+    if (showCategoryMenu || showRatingMenu || showDistanceMenu || showExtrasMenu) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
-  }, [])
+  }, [showCategoryMenu, showRatingMenu, showDistanceMenu, showExtrasMenu])
 
   return (
-    <div className="flex gap-2 mb-4 overflow-x-auto scrollbar-hide">
+    <div className="flex gap-2 mb-4 overflow-x-auto scrollbar-hide" style={{ overflowY: 'visible' }}>
       {/* Category filter */}
-      <div ref={categoryRef} className="relative flex-shrink-0 z-50">
+      <div ref={categoryRef} className="relative flex-shrink-0">
         <button
           type="button"
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation()
             setShowCategoryMenu(!showCategoryMenu)
+            setShowRatingMenu(false)
+            setShowDistanceMenu(false)
+            setShowExtrasMenu(false)
           }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
@@ -89,14 +96,22 @@ export default function FilterButtons({
           <FaChevronDown className={`text-xs transition-transform ${showCategoryMenu ? 'rotate-180' : ''}`} />
         </button>
         {showCategoryMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[200px] max-h-[300px] overflow-y-auto">
+          <div 
+            className="absolute top-full left-0 mt-1 bg-background-light border-2 border-primary rounded-lg shadow-2xl min-w-[200px]"
+            style={{ 
+              zIndex: 99999,
+              position: 'absolute'
+            }}
+          >
             <button
               type="button"
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
                 onFiltersChange({ ...filters, category: undefined })
                 setShowCategoryMenu(false)
               }}
-              className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+              className="w-full text-left px-4 py-2 hover:bg-primary hover:bg-opacity-20 text-text text-sm border-b border-background-lighter"
             >
               Todas las categorías
             </button>
@@ -105,11 +120,12 @@ export default function FilterButtons({
                 key={category}
                 type="button"
                 onClick={(e) => {
+                  e.preventDefault()
                   e.stopPropagation()
                   onFiltersChange({ ...filters, category })
                   setShowCategoryMenu(false)
                 }}
-                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+                className="w-full text-left px-4 py-2 hover:bg-primary hover:bg-opacity-20 text-text text-sm"
               >
                 {category}
               </button>
@@ -119,12 +135,16 @@ export default function FilterButtons({
       </div>
 
       {/* Rating filter */}
-      <div ref={ratingRef} className="relative flex-shrink-0 z-50">
+      <div ref={ratingRef} className="relative flex-shrink-0">
         <button
           type="button"
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation()
             setShowRatingMenu(!showRatingMenu)
+            setShowCategoryMenu(false)
+            setShowDistanceMenu(false)
+            setShowExtrasMenu(false)
           }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
@@ -132,14 +152,22 @@ export default function FilterButtons({
           <FaChevronDown className={`text-xs transition-transform ${showRatingMenu ? 'rotate-180' : ''}`} />
         </button>
         {showRatingMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[150px]">
+          <div 
+            className="absolute top-full left-0 mt-1 bg-background-light border-2 border-primary rounded-lg shadow-2xl min-w-[150px]"
+            style={{ 
+              zIndex: 99999,
+              position: 'absolute'
+            }}
+          >
             <button
               type="button"
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
                 onFiltersChange({ ...filters, minRating: undefined })
                 setShowRatingMenu(false)
               }}
-              className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+              className="w-full text-left px-4 py-2 hover:bg-primary hover:bg-opacity-20 text-text text-sm border-b border-background-lighter"
             >
               Todos los puntajes
             </button>
@@ -148,11 +176,12 @@ export default function FilterButtons({
                 key={rating}
                 type="button"
                 onClick={(e) => {
+                  e.preventDefault()
                   e.stopPropagation()
                   onFiltersChange({ ...filters, minRating: rating })
                   setShowRatingMenu(false)
                 }}
-                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+                className="w-full text-left px-4 py-2 hover:bg-primary hover:bg-opacity-20 text-text text-sm"
               >
                 {rating}+ ⭐
               </button>
@@ -162,12 +191,16 @@ export default function FilterButtons({
       </div>
 
       {/* Distance filter */}
-      <div ref={distanceRef} className="relative flex-shrink-0 z-50">
+      <div ref={distanceRef} className="relative flex-shrink-0">
         <button
           type="button"
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation()
             setShowDistanceMenu(!showDistanceMenu)
+            setShowCategoryMenu(false)
+            setShowRatingMenu(false)
+            setShowExtrasMenu(false)
           }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
@@ -175,14 +208,22 @@ export default function FilterButtons({
           <FaChevronDown className={`text-xs transition-transform ${showDistanceMenu ? 'rotate-180' : ''}`} />
         </button>
         {showDistanceMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[150px]">
+          <div 
+            className="absolute top-full left-0 mt-1 bg-background-light border-2 border-primary rounded-lg shadow-2xl min-w-[150px]"
+            style={{ 
+              zIndex: 99999,
+              position: 'absolute'
+            }}
+          >
             <button
               type="button"
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
                 onFiltersChange({ ...filters, maxDistance: undefined })
                 setShowDistanceMenu(false)
               }}
-              className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+              className="w-full text-left px-4 py-2 hover:bg-primary hover:bg-opacity-20 text-text text-sm border-b border-background-lighter"
             >
               Todas las distancias
             </button>
@@ -191,11 +232,12 @@ export default function FilterButtons({
                 key={distance}
                 type="button"
                 onClick={(e) => {
+                  e.preventDefault()
                   e.stopPropagation()
                   onFiltersChange({ ...filters, maxDistance: distance })
                   setShowDistanceMenu(false)
                 }}
-                className="w-full text-left px-4 py-2 hover:bg-background-lighter text-text text-sm"
+                className="w-full text-left px-4 py-2 hover:bg-primary hover:bg-opacity-20 text-text text-sm"
               >
                 {distance} km
               </button>
@@ -205,12 +247,16 @@ export default function FilterButtons({
       </div>
 
       {/* Extras filter */}
-      <div ref={extrasRef} className="relative flex-shrink-0 z-50">
+      <div ref={extrasRef} className="relative flex-shrink-0">
         <button
           type="button"
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation()
             setShowExtrasMenu(!showExtrasMenu)
+            setShowCategoryMenu(false)
+            setShowRatingMenu(false)
+            setShowDistanceMenu(false)
           }}
           className="flex items-center gap-2 px-4 py-2 bg-white text-background rounded-lg border border-background-lighter whitespace-nowrap"
         >
@@ -218,12 +264,21 @@ export default function FilterButtons({
           <FaChevronDown className={`text-xs transition-transform ${showExtrasMenu ? 'rotate-180' : ''}`} />
         </button>
         {showExtrasMenu && (
-          <div className="absolute top-full left-0 mt-2 bg-background-light border border-background-lighter rounded-lg shadow-xl z-[100] min-w-[200px] max-h-[300px] overflow-y-auto">
+          <div 
+            className="absolute top-full left-0 mt-1 bg-background-light border-2 border-primary rounded-lg shadow-2xl min-w-[200px] max-h-[300px] overflow-y-auto"
+            style={{ 
+              zIndex: 99999,
+              position: 'absolute'
+            }}
+          >
             {Object.entries(filters.extras).map(([key, value]) => (
               <label
                 key={key}
-                className="flex items-center gap-2 px-4 py-2 hover:bg-background-lighter cursor-pointer"
-                onClick={(e) => e.stopPropagation()}
+                className="flex items-center gap-2 px-4 py-2 hover:bg-primary hover:bg-opacity-20 cursor-pointer"
+                onClick={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                }}
               >
                 <input
                   type="checkbox"
@@ -253,4 +308,3 @@ export default function FilterButtons({
     </div>
   )
 }
-

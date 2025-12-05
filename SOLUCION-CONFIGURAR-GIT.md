@@ -136,3 +136,5 @@ git push -u origin main
 2. Verifica la configuración: `git config --list`
 3. Si necesitas cambiar la configuración: `git config user.name "Nuevo Nombre"`
 
+
+

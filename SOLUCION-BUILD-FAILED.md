@@ -205,3 +205,5 @@ npm run build
 Si funciona, el problema puede ser la configuración en Vercel.
 Si falla, necesitamos corregir los errores primero.
 
+
+

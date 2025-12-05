@@ -114,3 +114,5 @@ Este es un MVP (Minimum Viable Product) con las siguientes características impl
 - Los datos se almacenan localmente y no se sincronizan con un servidor
 - Se requiere implementar un backend para funcionalidad completa
 
+
+

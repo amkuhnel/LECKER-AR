@@ -114,3 +114,5 @@ export function validateRequired(value: string, minLength: number = 1): boolean 
   return value.trim().length >= minLength
 }
 
+
+

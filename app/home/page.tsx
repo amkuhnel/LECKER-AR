@@ -164,7 +164,9 @@ export default function HomePage(): JSX.Element {
           value={searchQuery}
           onChange={setSearchQuery}
         />
-        <FilterButtons filters={filters} onFiltersChange={setFilters} />
+        <div style={{ position: 'relative', zIndex: 100, overflow: 'visible' }}>
+          <FilterButtons filters={filters} onFiltersChange={setFilters} />
+        </div>
 
         {/* Nearby businesses section */}
         <div className="mb-8">

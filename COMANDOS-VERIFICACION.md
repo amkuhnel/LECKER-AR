@@ -155,3 +155,5 @@ Si algo no está bien, comparte:
 2. El resultado de `git status`
 3. Cualquier mensaje de error
 
+
+

@@ -81,3 +81,5 @@ Una vez desplegada, comparte la URL:
 - Revisa la consola del navegador (F12)
 - Verifica que el build fue exitoso en Vercel
 
+
+

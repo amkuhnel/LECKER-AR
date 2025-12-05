@@ -206,3 +206,5 @@ Comparte esta URL con quien quieras probar tu aplicación.
 - **Tu Repositorio:** https://github.com/amkuhnel/LECKER-AR
 - **Documentación Vercel:** https://vercel.com/docs
 
+
+

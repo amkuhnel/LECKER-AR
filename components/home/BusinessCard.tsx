@@ -58,3 +58,5 @@ export default function BusinessCard({ business }: BusinessCardProps): JSX.Eleme
   )
 }
 
+
+
